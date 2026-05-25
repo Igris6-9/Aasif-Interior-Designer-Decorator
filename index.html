@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aasif Interior Designer & Decorator | Luxury Residential & Commercial Spaces</title>
+  <meta name="description" content="Premium interior design, custom modular kitchens, space planning, and luxury decoration in Meerut, UP since 2008.">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            luxury: {
+              dark: '#111111',       // Deep black background
+              slate: '#1A1A1A',      // Dark slate background
+              grid: 'rgba(255, 255, 255, 0.03)', // Extremely fine grid lines
+              accent: '#D4AF37',     // Premium gold
+              goldLight: '#E5C453',  // Hover gold
+              cream: '#F4F1EA',      // Cream accents
+              muted: '#8A8A8A'       // Muted text
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          letterSpacing: {
+            superwide: '0.25em',
+            extreme: '0.4em'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #111111;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    
+    /* Fine architectural blueprint grid background */
+    .blueprint-grid {
+      position: absolute;
+      inset: 0;
+      background-size: 16.6666% 100px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Custom Luxury Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111111;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E5C453;
+    }
+
+    /* Glassmorphism Navigation */
+    .glassmorphism {
+      background: rgba(17, 17, 17, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Scroll Animation Reveal Helpers */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Image Wipe & Scale Up Reveal Effect */
+    .image-reveal {
+      position: relative;
+      overflow: hidden;
+    }
+    .image-reveal img {
+      transform: scale(1.15);
+      transition: transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .image-reveal.active img {
+      transform: scale(1);
+    }
+    .image-reveal::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #1A1A1A;
+      transform: translateX(0);
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .image-reveal.active::after {
+      transform: translateX(101%);
+    }
+
+    /* Text Outline Glow */
+    .text-glow {
+      text-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased bg-luxury-dark selection:bg-luxury-accent selection:text-luxury-dark">
+
+  <!-- Architectural Background Grid -->
+  <div class="blueprint-grid"></div>
+
+  <!-- HEADER / NAVIGATION -->
+  <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6 border-b border-white/5 bg-transparent">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
+      <!-- Minimalist Luxury Logo -->
+      <a href="#" class="flex flex-col items-start group">
+        <span class="font-serif text-2xl font-bold tracking-widest text-white group-hover:text-luxury-accent transition-colors duration-300">
+          A A S I F
+        </span>
+        <span class="text-[9px] uppercase tracking-extreme text-luxury-accent group-hover:text-white transition-colors duration-300">
+          INTERIOR & DECOR
+        </span>
+      </a>
+
+      <!-- Desktop Nav links -->
+      <nav class="hidden md:flex items-center space-x-10">
+        <a href="#services" class="font-sans text-xs uppercase tracking-superwide text-white/80 hover:text-luxury-accent transition-all relative py-1 hover:border-b hover:border-luxury-accent duration-300">Services</a>
+        <a href="#about" class="font-sans text-xs uppercase tracking-superwide text-white/80 hover:text-luxury-accent transition-all relative py-1 hover:border-b hover:border-luxury-accent duration-300">About</a>
+        <a href="#portfolio" class="font-sans text-xs uppercase tracking-superwide text-white/80 hover:text-luxury-accent transition-all relative py-1 hover:border-b hover:border-luxury-accent duration-300">Portfolio</a>
+        <a href="#testimonials" class="font-sans text-xs uppercase tracking-superwide text-white/80 hover:text-luxury-accent transition-all relative py-1 hover:border-b hover:border-luxury-accent duration-300">Testimonials</a>
+        <a href="#contact" class="font-sans text-xs uppercase tracking-superwide text-white/80 hover:text-luxury-accent transition-all relative py-1 hover:border-b hover:border-luxury-accent duration-300">Contact</a>
+      </nav>
+
+      <!-- CTA Book Consultation -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="tel:+919897233890" class="text-white/80 hover:text-luxury-accent transition-colors duration-300 flex items-center space-x-2 text-xs uppercase tracking-wider">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-luxury-accent"></i>
+          <span>+91-9897233890</span>
+        </a>
+        <a href="#contact" class="px-5 py-2.5 bg-transparent border border-luxury-accent/30 text-white font-sans text-xs uppercase tracking-superwide rounded-none hover:bg-luxury-accent hover:text-luxury-dark hover:border-luxury-accent transition-all duration-500 relative overflow-hidden group">
+          <span class="relative z-10">Book Consultation</span>
+        </a>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="mobile-toggle" class="md:hidden text-white hover:text-luxury-accent transition-colors duration-300" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWERS MENU -->
+  <div id="mobile-menu" class="fixed inset-0 bg-luxury-dark/98 z-40 hidden pt-28 px-8 flex flex-col space-y-8">
+    <a href="#services" class="font-serif text-3xl font-light tracking-wide text-white hover:text-luxury-accent transition-colors">Services</a>
+    <a href="#about" class="font-serif text-3xl font-light tracking-wide text-white hover:text-luxury-accent transition-colors">About</a>
+    <a href="#portfolio" class="font-serif text-3xl font-light tracking-wide text-white hover:text-luxury-accent transition-colors">Portfolio</a>
+    <a href="#testimonials" class="font-serif text-3xl font-light tracking-wide text-white hover:text-luxury-accent transition-colors">Testimonials</a>
+    <a href="#contact" class="font-serif text-3xl font-light tracking-wide text-white hover:text-luxury-accent transition-colors">Contact</a>
+    <div class="h-[1px] bg-white/5 my-4"></div>
+    <div class="flex flex-col space-y-6">
+      <a href="tel:+919897233890" class="text-white hover:text-luxury-accent transition-colors flex items-center space-x-3">
+        <i data-lucide="phone" class="w-4 h-4 text-luxury-accent"></i>
+        <span class="font-sans text-sm tracking-wider">+91-9897233890</span>
+      </a>
+      <a href="#contact" class="w-full text-center py-4 bg-luxury-accent text-luxury-dark font-sans text-xs uppercase tracking-superwide font-bold flex items-center justify-center space-x-2">
+        <span>Book Consultation</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen flex items-center pt-20 overflow-hidden z-10">
+    <!-- Subtle gradient overlay background -->
+    <div class="absolute inset-0 bg-gradient-to-tr from-luxury-dark to-transparent opacity-90 z-0"></div>
+    
+    <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 py-12">
+      <!-- Left side Staggered text -->
+      <div class="lg:col-span-6 flex flex-col items-start reveal">
+        <div class="flex items-center space-x-3 mb-6">
+          <span class="h-[1px] w-8 bg-luxury-accent"></span>
+          <span class="font-sans text-[10px] uppercase tracking-extreme text-luxury-accent font-bold">
+            ESTD. 2008 | MEERUT
+          </span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-wide leading-[1.1] mb-6">
+          Sculpting <br>
+          <span class="font-serif italic font-normal text-luxury-accent text-glow">
+            Luxury Spaces
+          </span> <br>
+          With Purpose.
+        </h1>
+        <p class="font-sans text-white/60 text-sm sm:text-base tracking-wide max-w-lg mb-10 leading-relaxed">
+          Aasif Interior Designer & Decorator crafts high-end residential, space-optimized modular kitchens, and premium commercial showroom environments across Uttar Pradesh. We define architectural elegance.
+        </p>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+          <a href="#contact" class="px-8 py-4 bg-luxury-accent text-luxury-dark font-sans text-xs uppercase tracking-superwide font-bold hover:bg-white transition-all duration-500 flex items-center justify-center space-x-2">
+            <span>Get A Quote</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#portfolio" class="px-8 py-4 bg-transparent border border-white/20 text-white font-sans text-xs uppercase tracking-superwide font-bold hover:border-luxury-accent hover:text-luxury-accent transition-all duration-500 text-center">
+            Explore Projects
+          </a>
+        </div>
+      </div>
+
+      <!-- Right side grid pictures -->
+      <div class="lg:col-span-6 grid grid-cols-12 gap-4 relative reveal">
+        <div class="col-span-12 image-reveal aspect-[4/3] border border-white/10">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80" alt="Luxury space design" class="w-full h-full object-cover">
+        </div>
+        
+        <!-- Decorative overlapping floaters -->
+        <div class="absolute bottom-[-12%] right-[-5%] w-[45%] aspect-square border border-white/15 shadow-2xl hidden md:block overflow-hidden rounded-none">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=600&q=80" alt="Kitchen details" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="absolute top-[-8%] left-[-5%] w-[35%] aspect-[3/4] border border-white/15 shadow-2xl hidden md:block overflow-hidden rounded-none">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="Living room details" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="relative py-24 md:py-32 bg-luxury-dark overflow-hidden z-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col items-center text-center mb-20 reveal">
+        <span class="font-sans text-[10px] uppercase tracking-extreme text-luxury-accent font-bold mb-4">OUR SPECIALTIES</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide mb-6">Core Architecture Services</h2>
+        <div class="h-[1px] w-12 bg-luxury-accent"></div>
+      </div>
+
+      <!-- Services Grid Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="group relative overflow-hidden aspect-[4/5] bg-luxury-slate border border-white/5 flex flex-col justify-end p-8 transition-all duration-500 hover:border-luxury-accent/30 reveal">
+          <div class="absolute inset-0 bg-cover bg-center opacity-10 group-hover:opacity-20 group-hover:scale-105 transition-all duration-700 z-0" style="background-image: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80')"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark via-luxury-dark/95 to-transparent z-10"></div>
+          <div class="relative z-20 flex flex-col items-start">
+            <div class="p-3 bg-white/[0.03] border border-white/10 rounded-none mb-6 group-hover:border-luxury-accent/40 transition-colors">
+              <i data-lucide="home" class="text-luxury-accent w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white tracking-wide mb-3 group-hover:text-luxury-accent transition-colors">Residential Design</h3>
+            <p class="font-sans text-xs text-white/50 leading-relaxed group-hover:text-white/70 transition-colors">Creating high-end, customized living rooms, master bedrooms, and dining spaces tailored to reflect your individual taste and lifestyle.</p>
+            <div class="w-0 h-[2px] bg-luxury-accent mt-6 group-hover:w-full transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group relative overflow-hidden aspect-[4/5] bg-luxury-slate border border-white/5 flex flex-col justify-end p-8 transition-all duration-500 hover:border-luxury-accent/30 reveal">
+          <div class="absolute inset-0 bg-cover bg-center opacity-10 group-hover:opacity-20 group-hover:scale-105 transition-all duration-700 z-0" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80')"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark via-luxury-dark/95 to-transparent z-10"></div>
+          <div class="relative z-20 flex flex-col items-start">
+            <div class="p-3 bg-white/[0.03] border border-white/10 rounded-none mb-6 group-hover:border-luxury-accent/40 transition-colors">
+              <i data-lucide="briefcase" class="text-luxury-accent w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white tracking-wide mb-3 group-hover:text-luxury-accent transition-colors">Commercial Showrooms</h3>
+            <p class="font-sans text-xs text-white/50 leading-relaxed group-hover:text-white/70 transition-colors">Translating brand identities into gorgeous physical environments, maximizing customer traffic flow and premium visual merchandizing.</p>
+            <div class="w-0 h-[2px] bg-luxury-accent mt-6 group-hover:w-full transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group relative overflow-hidden aspect-[4/5] bg-luxury-slate border border-white/5 flex flex-col justify-end p-8 transition-all duration-500 hover:border-luxury-accent/30 reveal">
+          <div class="absolute inset-0 bg-cover bg-center opacity-10 group-hover:opacity-20 group-hover:scale-105 transition-all duration-700 z-0" style="background-image: url('https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=600&q=80')"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark via-luxury-dark/95 to-transparent z-10"></div>
+          <div class="relative z-20 flex flex-col items-start">
+            <div class="p-3 bg-white/[0.03] border border-white/10 rounded-none mb-6 group-hover:border-luxury-accent/40 transition-colors">
+              <i data-lucide="flame" class="text-luxury-accent w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-white tracking-wide mb-3 group-hover:text-luxury-accent transition-colors">Modular Kitchens</h3>
+            <p class="font-sans text-xs text-white/50 leading-relaxed group-hover:text-white/70 transition-colors">Sleek, ergonomic, and fully optimized modular kitchens featuring premium fittings, custom slide-outs, and durable luxury materials.</p>
+            <div class="w-0 h-[2px] bg-luxury-accent mt-6 group-hover:w-full transition-all duration-500"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & PHILOSOPHY -->
+  <section id="about" class="relative py-24 md:py-32 bg-luxury-slate overflow-hidden z-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Left Visual frame -->
+        <div class="lg:col-span-6 relative aspect-[3/4] md:aspect-square overflow-hidden border border-white/10 reveal">
+          <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="absolute inset-4 border border-luxury-accent/20"></div>
+          
+          <div class="absolute bottom-8 left-8 bg-luxury-dark/95 border border-luxury-accent/25 p-6 backdrop-blur-md">
+            <span class="block font-serif text-3xl font-bold text-luxury-accent">18+</span>
+            <span class="block font-sans text-[8px] uppercase tracking-extreme text-white/50 mt-1">Years of Excellence</span>
+          </div>
+        </div>
+
+        <!-- Right editorial text block -->
+        <div class="lg:col-span-6 flex flex-col items-start reveal">
+          <span class="font-sans text-[10px] uppercase tracking-extreme text-luxury-accent font-bold mb-4">PHILOSOPHY & VISION</span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide leading-tight mb-8">
+            Bespoke Spaces <br>
+            Tailored For Modern living.
+          </h2>
+          <div class="h-[1px] w-16 bg-luxury-accent mb-8"></div>
+          <p class="font-sans text-white/60 text-sm leading-relaxed mb-6">
+            Established in 2008, Aasif Interior Designer & Decorator has spent nearly two decades defining high-end interior solutions in Meerut, UP. We believe that a space should not just look spectacular; it must perform seamlessly.
+          </p>
+          <p class="font-sans text-white/60 text-sm leading-relaxed mb-8">
+            Under our premium design philosophy, we balance rich visual aesthetics with functional optimization. From space-planning residential layouts and custom furniture fabrication to heavy-traffic commercial showrooms and bespoke modular kitchens, our meticulous grids and gold accenting ensure each project represents structural art.
+          </p>
+
+          <div class="grid grid-cols-2 gap-8 w-full border-t border-white/5 pt-8">
+            <div>
+              <span class="font-serif text-lg text-white font-medium block mb-2">Our Mission</span>
+              <p class="font-sans text-xs text-white/40 leading-relaxed">To craft luxurious, highly functional residential and commercial spaces utilizing strict architectural guidelines, space optimization, and premium styling.</p>
+            </div>
+            <div>
+              <span class="font-serif text-lg text-white font-medium block mb-2">Our Quality</span>
+              <p class="font-sans text-xs text-white/40 leading-relaxed">Every modular kitchen, false ceiling, and bespoke cabinet is built using certified, luxury-grade materials to ensure high durability and absolute elegance.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PORTFOLIO SHOWCASE -->
+  <section id="portfolio" class="relative py-24 md:py-32 bg-luxury-dark overflow-hidden z-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Header with category filters -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8 reveal">
+        <div>
+          <span class="font-sans text-[10px] uppercase tracking-extreme text-luxury-accent font-bold mb-4 block">PORTFOLIO SHOWCASE</span>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide">Selected Creations</h2>
+        </div>
+        
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-4 border-b border-white/5 pb-2">
+          <button onclick="filterPortfolio('all')" class="portfolio-btn active font-sans text-[10px] uppercase tracking-superwide font-bold py-2 text-luxury-accent border-b-2 border-luxury-accent">All</button>
+          <button onclick="filterPortfolio('residential')" class="portfolio-btn font-sans text-[10px] uppercase tracking-superwide font-bold py-2 text-white/40 hover:text-white">Residential</button>
+          <button onclick="filterPortfolio('commercial')" class="portfolio-btn font-sans text-[10px] uppercase tracking-superwide font-bold py-2 text-white/40 hover:text-white">Commercial</button>
+          <button onclick="filterPortfolio('kitchens')" class="portfolio-btn font-sans text-[10px] uppercase tracking-superwide font-bold py-2 text-white/40 hover:text-white">Kitchens</button>
+          <button onclick="filterPortfolio('ceilings')" class="portfolio-btn font-sans text-[10px] uppercase tracking-superwide font-bold py-2 text-white/40 hover:text-white">Ceilings</button>
+        </div>
+      </div>
+
+      <!-- Asymmetric Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        
+        <!-- Item 1 -->
+        <div class="portfolio-item residential md:col-span-8 aspect-[16/10] relative overflow-hidden border border-white/5 group reveal">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Living Room Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out">
+          <div class="absolute inset-4 border border-luxury-accent/0 group-hover:border-luxury-accent/20 transition-all duration-700"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark/95 via-luxury-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+            <span class="font-sans text-[8px] uppercase tracking-extreme text-luxury-accent font-bold mb-2 block">Residential</span>
+            <h3 class="font-serif text-2xl font-bold text-white tracking-wide">The Obsidian Living Room</h3>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="portfolio-item kitchens md:col-span-4 aspect-square relative overflow-hidden border border-white/5 group reveal">
+          <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Bespoke Kitchen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out">
+          <div class="absolute inset-4 border border-luxury-accent/0 group-hover:border-luxury-accent/20 transition-all duration-700"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark/95 via-luxury-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+            <span class="font-sans text-[8px] uppercase tracking-extreme text-luxury-accent font-bold mb-2 block">Kitchens</span>
+            <h3 class="font-serif text-2xl font-bold text-white tracking-wide">Premium Gold-Accented Kitchen</h3>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="portfolio-item ceilings md:col-span-4 aspect-[3/4] relative overflow-hidden border border-white/5 group reveal">
+          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80" alt="Decorative False Ceiling" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out">
+          <div class="absolute inset-4 border border-luxury-accent/0 group-hover:border-luxury-accent/20 transition-all duration-700"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark/95 via-luxury-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+            <span class="font-sans text-[8px] uppercase tracking-extreme text-luxury-accent font-bold mb-2 block">Ceilings</span>
+            <h3 class="font-serif text-2xl font-bold text-white tracking-wide">Architectural False Ceiling Cove</h3>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="portfolio-item commercial md:col-span-8 aspect-[16/10] relative overflow-hidden border border-white/5 group reveal">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Commercial Workspace" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s] ease-out">
+          <div class="absolute inset-4 border border-luxury-accent/0 group-hover:border-luxury-accent/20 transition-all duration-700"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-luxury-dark/95 via-luxury-dark/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
+            <span class="font-sans text-[8px] uppercase tracking-extreme text-luxury-accent font-bold mb-2 block">Commercial</span>
+            <h3 class="font-serif text-2xl font-bold text-white tracking-wide">Luxe Corporate Workspace</h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS & SOCIAL PROOF -->
+  <section id="testimonials" class="relative py-24 md:py-32 bg-luxury-slate overflow-hidden z-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Title -->
+      <div class="flex flex-col items-center text-center mb-20 reveal">
+        <span class="font-sans text-[10px] uppercase tracking-extreme text-luxury-accent font-bold mb-4">CLIENT CORRESPONDENCE</span>
+        <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide mb-6">Patron Testimonials</h2>
+        <div class="h-[1px] w-12 bg-luxury-accent"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Review 1 -->
+        <div class="group bg-luxury-dark border border-white/5 p-8 relative flex flex-col justify-between hover:border-luxury-accent/30 transition-colors duration-500 reveal">
+          <div>
+            <div class="mb-6 flex justify-between items-center">
+              <i data-lucide="quote" class="text-luxury-accent/40 w-5 h-5 group-hover:text-luxury-accent transition-colors"></i>
+              <div class="flex space-x-1">
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+              </div>
+            </div>
+            <p class="font-sans text-xs text-white/60 leading-relaxed mb-8 group-hover:text-white/80 italic">"Aasif Interior Designer completely transformed our Shastri Nagar residence. The space planning in the living room is brilliant, and the custom modular kitchen is a masterclass in modern layout optimization. Incredible craftsmanship!"</p>
+          </div>
+          <div class="border-t border-white/5 pt-6 flex flex-col">
+            <span class="font-serif text-lg font-bold text-white tracking-wide">Rohan Varma</span>
+            <span class="font-sans text-[9px] uppercase tracking-superwide text-luxury-accent mt-1">Homeowner — Residential Villa Interior</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="group bg-luxury-dark border border-white/5 p-8 relative flex flex-col justify-between hover:border-luxury-accent/30 transition-colors duration-500 reveal">
+          <div>
+            <div class="mb-6 flex justify-between items-center">
+              <i data-lucide="quote" class="text-luxury-accent/40 w-5 h-5 group-hover:text-luxury-accent transition-colors"></i>
+              <div class="flex space-x-1">
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+              </div>
+            </div>
+            <p class="font-sans text-xs text-white/60 leading-relaxed mb-8 group-hover:text-white/80 italic">"We hired Aasif's team for our retail showroom in Shri Ram Plaza. The visual presentation, gold divider grids, and lighting setups have increased our footfall significantly. Professional since day one."</p>
+          </div>
+          <div class="border-t border-white/5 pt-6 flex flex-col">
+            <span class="font-serif text-lg font-bold text-white tracking-wide">Meenakshi Tyagi</span>
+            <span class="font-sans text-[9px] uppercase tracking-superwide text-luxury-accent mt-1">Showroom Owner — Fashion Boutique Interior</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="group bg-luxury-dark border border-white/5 p-8 relative flex flex-col justify-between hover:border-luxury-accent/30 transition-colors duration-500 reveal">
+          <div>
+            <div class="mb-6 flex justify-between items-center">
+              <i data-lucide="quote" class="text-luxury-accent/40 w-5 h-5 group-hover:text-luxury-accent transition-colors"></i>
+              <div class="flex space-x-1">
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+                <span class="text-[10px] text-luxury-accent">★</span>
+              </div>
+            </div>
+            <p class="font-sans text-xs text-white/60 leading-relaxed mb-8 group-hover:text-white/80 italic">"Absolute perfectionists! The workspace optimization, false ceiling LED cove alignments, and durable PVC panels look outstanding. They finished right on schedule and understood our high-end branding."</p>
+          </div>
+          <div class="border-t border-white/5 pt-6 flex flex-col">
+            <span class="font-serif text-lg font-bold text-white tracking-wide">Dr. Alok Sharma</span>
+            <span class="font-sans text-[9px] uppercase tracking-superwide text-luxury-accent mt-1">Clinic Director — Luxury Dental Lounge</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER & CONTACT FORM -->
+  <footer id="contact" class="relative bg-luxury-dark border-t border-white/5 pt-24 pb-12 overflow-hidden z-10">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      
+      <!-- Contact form upper section -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-20">
+        
+        <!-- Left Contact Info -->
+        <div class="lg:col-span-5 flex flex-col justify-between reveal">
+          <div>
+            <a href="#" class="flex flex-col items-start mb-6 group">
+              <span class="font-serif text-3xl font-bold tracking-widest text-white group-hover:text-luxury-accent transition-colors duration-300">
+                A A S I F
+              </span>
+              <span class="text-[10px] uppercase tracking-extreme text-luxury-accent group-hover:text-white transition-colors duration-300">
+                INTERIOR & DECOR
+              </span>
+            </a>
+            <p class="font-sans text-xs text-white/50 leading-relaxed max-w-sm mb-10">
+              Transforming residential architectural spaces and high-traffic commercial environments across Meerut, Uttar Pradesh, with bespoke luxury finishes since 2008.
+            </p>
+          </div>
+
+          <div class="flex flex-col space-y-4 border-t border-white/5 pt-8">
+            <a href="tel:+919897233890" class="flex items-center space-x-3 text-white/70 hover:text-luxury-accent transition-colors text-xs">
+              <i data-lucide="phone" class="w-4 h-4 text-luxury-accent"></i>
+              <span>+91-9897233890</span>
+            </a>
+            <a href="mailto:info@aasifinterior.com" class="flex items-center space-x-3 text-white/70 hover:text-luxury-accent transition-colors text-xs">
+              <i data-lucide="mail" class="w-4 h-4 text-luxury-accent"></i>
+              <span>info@aasifinterior.com</span>
+            </a>
+            <div class="flex items-start space-x-3 text-white/70 text-xs">
+              <i data-lucide="map-pin" class="w-4 h-4 text-luxury-accent mt-0.5 flex-shrink-0"></i>
+              <span>
+                202, 2nd Floor, Shri Ram Plaza, Kuti Chauraha,<br>
+                Near PVS Mall, I Block, Shastri Nagar,<br>
+                Meerut, Uttar Pradesh – 250002
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Contact Form -->
+        <div class="lg:col-span-7 bg-luxury-slate border border-white/5 p-8 md:p-10 reveal">
+          <span class="font-sans text-[8px] uppercase tracking-extreme text-luxury-accent font-bold block mb-2">ACQUISITIONS & QUOTES</span>
+          <h3 class="font-serif text-2xl md:text-3xl font-bold text-white tracking-wide mb-6">Initiate A Project</h3>
+          
+          <form id="contact-form" class="space-y-6">
+            <input type="hidden" name="access_key" value="8eaee391-1aec-4bf8-9046-f76be1a3696a">
+            <input type="hidden" name="subject" value="New Luxury Interior Consultation Request">
+            <input type="checkbox" name="botcheck" id="" style="display: none;">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <input type="text" name="name" placeholder="Your Name" class="w-full bg-luxury-dark border border-white/10 px-4 py-3 font-sans text-xs text-white focus:border-luxury-accent focus:outline-none transition-colors" required>
+              <input type="email" name="email" placeholder="Email Address" class="w-full bg-luxury-dark border border-white/10 px-4 py-3 font-sans text-xs text-white focus:border-luxury-accent focus:outline-none transition-colors" required>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <input type="tel" name="phone" placeholder="Phone Number" class="w-full bg-luxury-dark border border-white/10 px-4 py-3 font-sans text-xs text-white focus:border-luxury-accent focus:outline-none transition-colors" required>
+              <select name="service" class="w-full bg-luxury-dark border border-white/10 px-4 py-3 font-sans text-xs text-white/50 focus:border-luxury-accent focus:outline-none transition-colors" required>
+                <option value="">Select Service Type</option>
+                <option value="Residential Interiors">Residential Interiors</option>
+                <option value="Commercial Showrooms">Commercial Showrooms</option>
+                <option value="Modular Kitchens">Modular Kitchens</option>
+                <option value="False Ceilings">False Ceilings</option>
+              </select>
+            </div>
+            <textarea name="message" placeholder="Share your architectural design details..." rows="4" class="w-full bg-luxury-dark border border-white/10 px-4 py-3 font-sans text-xs text-white focus:border-luxury-accent focus:outline-none transition-colors" required></textarea>
+            
+            <button id="form-submit-btn" type="submit" class="w-full py-4 bg-luxury-accent text-luxury-dark font-sans text-xs uppercase tracking-superwide font-bold hover:bg-white transition-all duration-500 flex items-center justify-center space-x-2">
+              <span id="btn-text">Request Consultation</span>
+              <i id="btn-icon" data-lucide="send" class="w-3.5 h-3.5"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Lower footer block -->
+      <div class="border-t border-white/5 pt-12 flex flex-col md:flex-row justify-between items-center gap-8 reveal">
+        
+        <!-- Newsletter subscription -->
+        <div class="flex flex-col items-start w-full md:w-auto">
+          <span class="font-sans text-[8px] uppercase tracking-extreme text-white/40 mb-3">Subscribe to Architectural Design Journals</span>
+          <div class="flex w-full md:w-80">
+            <input type="email" placeholder="Enter Email Address" class="flex-grow bg-luxury-slate border border-white/10 px-4 py-2 text-xs text-white focus:border-luxury-accent focus:outline-none">
+            <button class="px-4 bg-luxury-accent text-luxury-dark hover:bg-white transition-all duration-500">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Social links & copyright -->
+        <div class="flex flex-col items-center md:items-end gap-4 w-full md:w-auto">
+          <div class="flex space-x-4">
+            <a href="#" class="p-2 bg-white/[0.03] border border-white/5 text-white/60 hover:text-luxury-accent hover:border-luxury-accent/30 transition-all duration-300">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="p-2 bg-white/[0.03] border border-white/5 text-white/60 hover:text-luxury-accent hover:border-luxury-accent/30 transition-all duration-300">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+          </div>
+          <p class="font-sans text-[9px] uppercase tracking-widest text-white/30 text-center md:text-right">
+            © <span id="year"></span> Aasif Interior Designer & Decorator. All rights reserved. <br>
+            <span class="text-[8px] text-white/20">Designed with modern visual grids.</span>
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- DYNAMIC JAVASCRIPT LOGIC -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set Copyright Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Header scroll background transitions
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('glassmorphism', 'py-4');
+        header.classList.remove('py-6');
+      } else {
+        header.classList.remove('glassmorphism', 'py-4');
+        header.classList.add('py-6');
+      }
+    });
+
+    // Mobile Menu Toggle drawer
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+
+    mobileToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.classList.remove('hidden');
+        mobileToggle.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileToggle.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+      }
+      lucide.createIcons();
+    });
+
+    // Close mobile menu on clicking drawer links
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuOpen = false;
+        mobileToggle.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+        lucide.createIcons();
+      });
+    });
+
+    // Smooth Scroll Reveal animations (Equivalent to Framer Motion whileInView)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealImages = document.querySelectorAll('.image-reveal');
+
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+
+      revealElements.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < triggerBottom) {
+          el.classList.add('active');
+        }
+      });
+
+      revealImages.forEach(img => {
+        const top = img.getBoundingClientRect().top;
+        if (top < triggerBottom) {
+          img.classList.add('active');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    // Initial run on mount
+    revealOnScroll();
+
+    // Portfolio Categorization Filter
+    function filterPortfolio(category) {
+      const items = document.querySelectorAll('.portfolio-item');
+      const buttons = document.querySelectorAll('.portfolio-btn');
+
+      // Update button active states
+      buttons.forEach(btn => {
+        btn.classList.remove('text-luxury-accent', 'border-b-2', 'border-luxury-accent');
+        btn.classList.add('text-white/40');
+      });
+
+      // Find the clicked button and activate it
+      event.target.classList.add('text-luxury-accent', 'border-b-2', 'border-luxury-accent');
+      event.target.classList.remove('text-white/40');
+
+      // Show/Hide items with animation
+      items.forEach(item => {
+        item.style.transition = 'all 0.5s ease';
+        if (category === 'all' || item.classList.contains(category)) {
+          item.style.display = 'block';
+          setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'scale(1)';
+          }, 10);
+        } else {
+          item.style.opacity = '0';
+          item.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            item.style.display = 'none';
+          }, 500);
+        }
+      });
+    }
+
+    // Web3Forms AJAX Form Submission
+    const contactForm = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('form-submit-btn');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Update UI button to Loading State
+      btnText.textContent = "Submitting Consultation Details...";
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+
+      const formData = new FormData(contactForm);
+      const object = Object.fromEntries(formData);
+      const json = JSON.stringify(object);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: json
+      })
+      .then(async (response) => {
+        let res = await response.json();
+        if (response.status == 200) {
+          // Success State
+          btnText.textContent = "Details Sent Successfully!";
+          submitBtn.classList.remove('bg-luxury-accent', 'text-luxury-dark');
+          submitBtn.classList.add('bg-green-600', 'text-white');
+          contactForm.reset();
+          
+          alert("Thank you! Your custom luxury interior design consultation request has been logged. Our design team will call you within 24 hours.");
+        } else {
+          // Error response from Web3Forms
+          console.log(res);
+          btnText.textContent = "Error Sending Request. Try Again.";
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+        }
+      })
+      .catch(error => {
+        console.log(error);
+        btnText.textContent = "Connection Failure. Try Again.";
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+      });
+    });
+  </script>
+</body>
+</html>
